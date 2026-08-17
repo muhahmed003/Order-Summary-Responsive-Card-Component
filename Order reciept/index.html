@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Summary</title>
+
+    <style>
+        /* =========================
+           BASIC RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* =========================
+           BODY
+        ========================= */
+
+        body {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            background-color: #e0e8ff;
+
+            background-image:
+                radial-gradient(
+                    circle at 20% 20%,
+                    rgba(255, 255, 255, 0.7),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 80% 80%,
+                    rgba(255, 255, 255, 0.5),
+                    transparent 30%
+                );
+        }
+
+
+        /* =========================
+           MAIN CONTAINER
+        ========================= */
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+
+            padding: 20px;
+        }
+
+
+        /* =========================
+           CARD
+        ========================= */
+
+        .card {
+            width: 100%;
+
+            background-color: #ffffff;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 20px 40px rgba(56, 41, 224, 0.15);
+        }
+
+
+        /* =========================
+           HERO SECTION
+        ========================= */
+
+        .hero {
+            height: 220px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7288ee,
+                    #a9baf7
+                );
+        }
+
+
+        /* Decorative background */
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+
+            width: 300px;
+            height: 150px;
+
+            background: rgba(255, 255, 255, 0.12);
+
+            border-radius: 50%;
+
+            top: 30px;
+            left: -50px;
+
+            transform: rotate(-15deg);
+        }
+
+
+        .hero::after {
+            content: "";
+
+            position: absolute;
+
+            width: 250px;
+            height: 150px;
+
+            background: rgba(255, 255, 255, 0.10);
+
+            border-radius: 50%;
+
+            right: -80px;
+            bottom: -30px;
+
+            transform: rotate(15deg);
+        }
+
+
+        /* =========================
+           MUSIC ILLUSTRATION
+        ========================= */
+
+        .music-box {
+            position: absolute;
+
+            width: 240px;
+            height: 145px;
+
+            left: 50%;
+            top: 50%;
+
+            transform: translate(-50%, -50%);
+
+            background: #3f2be0;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 15px 25px rgba(30, 20, 150, 0.25);
+
+            overflow: hidden;
+        }
+
+
+        .music-person {
+            position: absolute;
+
+            width: 65px;
+            height: 80px;
+
+            left: 85px;
+            bottom: 15px;
+
+            background: #62d7bc;
+
+            border-radius: 30px 30px 15px 15px;
+
+            transform: rotate(-10deg);
+        }
+
+
+        .music-head {
+            position: absolute;
+
+            width: 35px;
+            height: 35px;
+
+            left: 98px;
+            top: 35px;
+
+            background: #f3c7a5;
+
+            border-radius: 50%;
+
+            z-index: 2;
+        }
+
+
+        .music-hair {
+            position: absolute;
+
+            width: 38px;
+            height: 25px;
+
+            left: 96px;
+            top: 30px;
+
+            background: #171717;
+
+            border-radius: 50% 50% 30% 20%;
+
+            z-index: 3;
+        }
+
+
+        .music-arm-left {
+            position: absolute;
+
+            width: 65px;
+            height: 14px;
+
+            left: 55px;
+            top: 65px;
+
+            background: #62d7bc;
+
+            border-radius: 20px;
+
+            transform: rotate(-40deg);
+        }
+
+
+        .music-arm-right {
+            position: absolute;
+
+            width: 60px;
+            height: 14px;
+
+            right: 50px;
+            top: 42px;
+
+            background: #62d7bc;
+
+            border-radius: 20px;
+
+            transform: rotate(-55deg);
+        }
+
+
+        /* Music notes */
+
+        .note {
+            position: absolute;
+
+            color: #ff77c8;
+
+            font-size: 25px;
+
+            font-weight: bold;
+        }
+
+        .note.one {
+            left: 25px;
+            top: 35px;
+        }
+
+        .note.two {
+            right: 25px;
+            top: 65px;
+        }
+
+        .note.three {
+            left: 45px;
+            bottom: 25px;
+        }
+
+
+        /* =========================
+           CARD CONTENT
+        ========================= */
+
+        .content {
+            padding: 35px 40px 40px;
+
+            text-align: center;
+        }
+
+
+        /* =========================
+           TITLE
+        ========================= */
+
+        .content h1 {
+            color: #1f2d4d;
+
+            font-size: 27px;
+
+            font-weight: 700;
+
+            margin-bottom: 18px;
+        }
+
+
+        /* =========================
+           DESCRIPTION
+        ========================= */
+
+        .description {
+            color: #7280a7;
+
+            font-size: 15px;
+
+            line-height: 1.6;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* =========================
+           PLAN
+        ========================= */
+
+        .plan {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            background-color: #f8f9ff;
+
+            border-radius: 12px;
+
+            padding: 17px;
+
+            margin-bottom: 28px;
+        }
+
+
+        .plan-left {
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+
+        /* Music icon */
+
+        .icon {
+            width: 45px;
+            height: 45px;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            border-radius: 50%;
+
+            background-color: #e0e5ff;
+
+            color: #4a3bd4;
+
+            font-size: 20px;
+        }
+
+
+        .plan-details {
+            text-align: left;
+        }
+
+
+        .plan-name {
+            color: #1f2d4d;
+
+            font-weight: 700;
+
+            font-size: 14px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .plan-price {
+            color: #7280a7;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           CHANGE LINK
+        ========================= */
+
+        .change {
+            color: #3829e0;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            text-decoration: underline;
+
+            transition: 0.3s;
+        }
+
+
+        .change:hover {
+            color: #766cf2;
+
+            text-decoration: none;
+        }
+
+
+        /* =========================
+           PAYMENT BUTTON
+        ========================= */
+
+        .payment-btn {
+            width: 100%;
+
+            border: none;
+
+            border-radius: 10px;
+
+            padding: 15px;
+
+            background-color: #3829e0;
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 12px 20px rgba(56, 41, 224, 0.25);
+
+            transition:
+                background-color 0.3s,
+                transform 0.2s,
+                box-shadow 0.3s;
+        }
+
+
+        .payment-btn:hover {
+            background-color: #766cf2;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 15px 25px rgba(56, 41, 224, 0.35);
+        }
+
+
+        .payment-btn:active {
+            transform: translateY(0);
+        }
+
+
+        /* =========================
+           CANCEL ORDER
+        ========================= */
+
+        .cancel {
+            display: inline-block;
+
+            margin-top: 28px;
+
+            color: #7280a7;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            text-decoration: none;
+
+            transition: 0.3s;
+        }
+
+
+        .cancel:hover {
+            color: #1f2d4d;
+        }
+
+
+        /* =========================
+           MOBILE DESIGN
+        ========================= */
+
+        @media (max-width: 500px) {
+
+            body {
+                align-items: flex-start;
+
+                padding-top: 30px;
+            }
+
+
+            .container {
+                padding: 15px;
+            }
+
+
+            .hero {
+                height: 180px;
+            }
+
+
+            .music-box {
+                width: 200px;
+                height: 120px;
+            }
+
+
+            .music-person {
+                transform: scale(0.8) rotate(-10deg);
+
+                transform-origin: bottom center;
+            }
+
+
+            .music-head {
+                transform: scale(0.8);
+
+                transform-origin: center;
+            }
+
+
+            .content {
+                padding: 30px 25px 35px;
+            }
+
+
+            .content h1 {
+                font-size: 23px;
+            }
+
+
+            .description {
+                font-size: 14px;
+            }
+
+
+            .plan {
+                padding: 14px;
+            }
+        }
+
+
+        /* =========================
+           VERY SMALL SCREENS
+        ========================= */
+
+        @media (max-width: 350px) {
+
+            .content {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+
+            .plan {
+                gap: 8px;
+            }
+
+
+            .plan-left {
+                gap: 10px;
+            }
+
+
+            .icon {
+                width: 40px;
+                height: 40px;
+            }
+
+
+            .plan-name,
+            .plan-price {
+                font-size: 12px;
+            }
+
+
+            .change {
+                font-size: 12px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <main class="container">
+
+        <div class="card">
+
+            <!-- HERO IMAGE -->
+            <div class="hero">
+
+                <div class="music-box">
+
+                    <span class="note one">♪</span>
+                    <span class="note two">♫</span>
+                    <span class="note three">♪</span>
+
+                    <div class="music-person"></div>
+
+                    <div class="music-head"></div>
+
+                    <div class="music-hair"></div>
+
+                    <div class="music-arm-left"></div>
+
+                    <div class="music-arm-right"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD CONTENT -->
+            <div class="content">
+
+                <h1>
+                    Order Summary
+                </h1>
+
+
+                <p class="description">
+                    You can now listen to millions of songs,
+                    audiobooks, and podcasts on any device
+                    anywhere you like!
+                </p>
+
+
+                <!-- PLAN -->
+                <div class="plan">
+
+                    <div class="plan-left">
+
+                        <div class="icon">
+                            ♪
+                        </div>
+
+
+                        <div class="plan-details">
+
+                            <div class="plan-name">
+                                Annual Plan
+                            </div>
+
+                            <div class="plan-price">
+                                $59.99/year
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <a href="#" class="change">
+                        Change
+                    </a>
+
+                </div>
+
+
+                <!-- PAYMENT -->
+                <button class="payment-btn">
+                    Proceed to Payment
+                </button>
+
+
+                <!-- CANCEL -->
+                <a href="#" class="cancel">
+                    Cancel Order
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
